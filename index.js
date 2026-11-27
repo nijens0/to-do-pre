@@ -56,3 +56,20 @@ items.forEach((item) => {
 	listElement.append(itemElement);
 });
 
+formElement.addEventListener("submit", (evt) => {
+	evt.preventDefault();
+
+	const item = inputElement.value.trim();
+	if (!item) {
+		return;
+	}
+
+	const itemElement = createItem(item);
+	listElement.prepend(itemElement);
+
+	items = getTasksFromDOM();
+	saveTasks(items);
+
+	inputElement.value = "";
+});
+
